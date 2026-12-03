@@ -54,6 +54,14 @@ Run a controlled workload on selected NVIDIA GPUs, with multi-GPU support, targe
 - **Environment:** Claude / CodeBuddy and other agents with script execution, or standalone CLI use; Python 3, CUDA-enabled PyTorch, and NVIDIA GPUs.
 - **Links:** [Source & usage](https://github.com/caseclose/gpu_utl_occupy_skill#readme) · [SKILL.md](https://github.com/caseclose/gpu_utl_occupy_skill/blob/main/SKILL.md)
 
+### 📱 [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb)
+
+Drive macOS desktop apps from a phone through a WorkBuddy remote session: read the latest output from Cursor / Grok Build, ChatGPT and similar apps as plain text, send instructions into their input boxes, and wait for streaming responses to settle before reporting back. Includes a single-window screenshot helper and a pixel-diff stability loop.
+
+- **Try it** `Show me the latest Grok Build output.` or `Send "refactor this and add tests" to Cursor and report the result.`
+- **Environment** WorkBuddy with the computer-use plugin (Accessibility + Screen Recording), macOS, Python 3 + Pillow.
+- **Links** [Source & installation](https://github.com/caseclose/mac-remote-control-via-wb#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/SKILL.md)
+
 ## Getting started
 
 1. Choose a skill above and open its source repository.

@@ -54,6 +54,14 @@
 - **适用环境：** Claude / CodeBuddy 等支持脚本执行的 Agent，也可作为独立命令行工具；需要 Python 3、CUDA 版 PyTorch 与 NVIDIA GPU。
 - **入口：** [原仓库与使用说明](https://github.com/caseclose/gpu_utl_occupy_skill#readme) · [SKILL.md](https://github.com/caseclose/gpu_utl_occupy_skill/blob/main/SKILL.md)
 
+### 📱 [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb)
+
+手机端 WorkBuddy 远程会话下发指令后，在本机读取 Cursor / Grok Build、ChatGPT 等桌面应用的最新输出并以文字回传，或把指令输入到应用输入框并执行；内置单窗口截图与画面稳定性轮询脚本，等待长任务输出稳定后再回报。
+
+- **用法示例**　`看看 Grok Build 现在最新的输出，把最后一段发我。` 或 `把「重构这个函数并补单测」发给 Cursor 执行，跑完把结果给我。`
+- **适用环境**　WorkBuddy（需 computer-use 插件与辅助功能、屏幕录制授权）、macOS、Python 3 + Pillow。
+- **入口**　[原仓库与安装说明](https://github.com/caseclose/mac-remote-control-via-wb#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/SKILL.md)
+
 ## 如何使用
 
 1. 按任务选择上面的 skill，打开它的原仓库。
