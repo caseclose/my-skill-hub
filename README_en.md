@@ -11,7 +11,7 @@ Each skill maintains its own code, dependencies, releases, and detailed document
 | Category | Skill | Summary | Environment | Links |
 | --- | --- | --- | --- | --- |
 | Desktop & Remote Control | [Mac Remote Control via OpenCode](https://github.com/caseclose/mac-remote-control-via-opencode) | Drive macOS desktop apps from mobile OpenCode via `AXUIElement` & Computer Use | OpenCode · macOS | [README](https://github.com/caseclose/mac-remote-control-via-opencode#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-opencode/blob/main/SKILL.md) |
-| Desktop & Remote Control | [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb) | Drive macOS apps from mobile WorkBuddy with single-window capture & stability polling | WorkBuddy · macOS | [README](https://github.com/caseclose/mac-remote-control-via-wb#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/SKILL.md) |
+| Desktop & Remote Control | [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb) | Drive any windowed macOS app from mobile WorkBuddy: fast local reads, terminal scrollback, adaptive waiting | WorkBuddy · macOS | [README](https://github.com/caseclose/mac-remote-control-via-wb#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/SKILL.md) |
 | Desktop & Remote Control | [Computer Use Skill](https://github.com/caseclose/computer-use-skill) | Persistent JS session for Chromium/Chrome & macOS Accessibility UI automation | Codex · WorkBuddy · Node.js 20+ | [README](https://github.com/caseclose/computer-use-skill#readme) · [Releases](https://github.com/caseclose/computer-use-skill/releases) |
 | Reporting & Notes | [Explain Your Work](https://github.com/caseclose/explain-your-work) | Use `eyw` to turn run logs into a one-page brief and rehearse follow-up questions | Codex · Claude Code · Chat | [Demo](https://caseclose.github.io/explain-your-work/) · [README](https://github.com/caseclose/explain-your-work#quick-start) |
 | Reporting & Notes | [Human Format](https://github.com/caseclose/human-format) | Polish Chinese weekly/tech reports (remove AI filler & Han-ASCII spacing) with `check_spacing.py` | Cursor · Claude Code · Codex | [Live Checker](https://caseclose.github.io/human-format/) · [README](https://github.com/caseclose/human-format#readme) |
@@ -28,7 +28,7 @@ Each skill maintains its own code, dependencies, releases, and detailed document
 Both skills let you inspect and operate desktop apps (Cursor / Grok Build, ChatGPT, Chrome, etc.) on a Mac from a phone. Pick the one matching your remote host client:
 
 - **For OpenCode** → [Mac Remote Control via OpenCode](https://github.com/caseclose/mac-remote-control-via-opencode): reads live text/status losslessly via `AXUIElement` Accessibility, paired with `screencapture` + Apple Vision OCR + `CGEvent` and a standalone `mac_cu.py` CLI.
-- **For WorkBuddy** → [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb): orchestrates `workbuddy-computer-use` for window discovery, prompt injection, and plain-text reporting, with a single-window pixel-diff stability watcher `watch_window.py`.
+- **For WorkBuddy** → [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb): orchestrates `workbuddy-computer-use` for window discovery, prompt injection, and plain-text reporting, with a local window resolver, single-window pixel-diff watcher `watch_window.py` and terminal scrollback reader `terminal_buffer.sh`; reads take ~0.45 s.
 
 #### 1. [Mac Remote Control via OpenCode](https://github.com/caseclose/mac-remote-control-via-opencode)
 
@@ -40,11 +40,11 @@ Remote-control macOS desktop applications from mobile or remote OpenCode session
 
 #### 2. [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb)
 
-Drive macOS desktop apps from a phone through a WorkBuddy remote session: read the latest output from Cursor / Grok Build, ChatGPT, and similar apps as plain text, send instructions into their input boxes, and wait for streaming responses to settle before reporting back. Includes a single-window screenshot helper and a pixel-diff stability loop.
+Inspect or control almost any macOS app with a visible window from a phone through a WorkBuddy remote session — AI clients (Cursor / Grok Build, ChatGPT), browsers, terminals, editors, Finder, Mail and IM — returning plain-text results that fit one phone screen, or typing instructions into an app and submitting them. Picks a read channel per app type, reads locally in ~0.45 s, and can pull a terminal scrollback buffer in full.
 
-- **Try it:** `Show me the latest Grok Build output.` or `Send "refactor this and add tests" to Cursor and report the result.`
-- **Environment:** WorkBuddy with the `workbuddy-computer-use` plugin (Accessibility + Screen Recording), macOS, Python 3 + Pillow.
-- **Links:** [Source & installation](https://github.com/caseclose/mac-remote-control-via-wb#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/SKILL.md) · [watch_window.py](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/scripts/watch_window.py)
+- **Try it:** `check grok`, `wait chatgpt`, `send cursor: refactor this and add tests`, `terminal: git status`, `list windows`.
+- **Environment:** WorkBuddy with the `workbuddy-computer-use` plugin (Accessibility + Screen Recording), macOS, system Python 3; no mandatory third-party deps (pixel diffing prefers Pillow, falls back to Quartz).
+- **Links:** [Source & installation](https://github.com/caseclose/mac-remote-control-via-wb#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/SKILL.md) · [watch_window.py](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/scripts/watch_window.py) · [app_adapters.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/references/app_adapters.md)
 
 ### 🖥️ [Computer Use Skill](https://github.com/caseclose/computer-use-skill)
 

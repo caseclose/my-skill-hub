@@ -11,7 +11,7 @@
 | 分类 | Skill | 一句话说明 | 适用环境 | 快捷入口 |
 | --- | --- | --- | --- | --- |
 | 桌面与远程控制 | [Mac Remote Control via OpenCode](https://github.com/caseclose/mac-remote-control-via-opencode) | 手机端远程 OpenCode 借助 `AXUIElement` 与 Computer Use 读写并操控 macOS 应用 | OpenCode · macOS | [README](https://github.com/caseclose/mac-remote-control-via-opencode#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-opencode/blob/main/SKILL.md) |
-| 桌面与远程控制 | [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb) | 手机端 WorkBuddy 远程读写桌面应用、单窗口截图与稳定性轮询回报 | WorkBuddy · macOS | [README](https://github.com/caseclose/mac-remote-control-via-wb#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/SKILL.md) |
+| 桌面与远程控制 | [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb) | 手机端 WorkBuddy 远程读写任意窗口型桌面应用：本地快速读屏、终端缓冲区、自适应等待 | WorkBuddy · macOS | [README](https://github.com/caseclose/mac-remote-control-via-wb#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/SKILL.md) |
 | 桌面与远程控制 | [Computer Use Skill](https://github.com/caseclose/computer-use-skill) | 独立 Chromium 会话操作网页 + macOS 辅助功能控制原生应用 | Codex · WorkBuddy · Node.js 20+ | [README](https://github.com/caseclose/computer-use-skill#readme) · [Releases](https://github.com/caseclose/computer-use-skill/releases) |
 | 汇报与记录 | [Explain Your Work](https://github.com/caseclose/explain-your-work) | 用 `eyw` 把实验日志与评测整理为一页组会底稿并模拟同事追问 | Codex · Claude Code · 通用聊天 | [在线体验](https://caseclose.github.io/explain-your-work/zh.html) · [README](https://github.com/caseclose/explain-your-work/blob/main/README.zh-CN.md#快速开始) |
 | 汇报与记录 | [Human Format](https://github.com/caseclose/human-format) | 中文周报与技术汇报去 AI 味、术语降维与排版校验（附 `check_spacing.py`） | Cursor · Claude Code · Codex | [在线检测](https://caseclose.github.io/human-format/) · [README](https://github.com/caseclose/human-format#readme) |
@@ -28,7 +28,7 @@
 两个技能均用于「人在外面通过手机端向家里/工位 Mac 发指令，查看或操作 Cursor（Grok Build）、ChatGPT 等桌面应用」，按使用的远程宿主客户端二选一即可：
 
 - **OpenCode 通道** → [Mac Remote Control via OpenCode](https://github.com/caseclose/mac-remote-control-via-opencode)：优先通过 `AXUIElement` 辅助功能直接无损读取文本与状态，搭配 `screencapture` + Apple Vision OCR + `CGEvent` 键鼠控制，自带 `mac_cu.py`。
-- **WorkBuddy 通道** → [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb)：基于 `workbuddy-computer-use` 编排窗口发现、指令投递与文字回传协议，内置单窗口截图与像素差稳定性轮询脚本 `watch_window.py`。
+- **WorkBuddy 通道** → [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb)：基于 `workbuddy-computer-use` 编排窗口发现、指令投递与文字回传协议，内置本地窗口解析 + 单窗口截图 + 像素差轮询脚本 `watch_window.py` 与终端缓冲区脚本 `terminal_buffer.sh`，只读路径约 0.45 秒。
 
 #### 1. [Mac Remote Control via OpenCode](https://github.com/caseclose/mac-remote-control-via-opencode)
 
@@ -40,11 +40,11 @@
 
 #### 2. [Mac Remote Control via WB](https://github.com/caseclose/mac-remote-control-via-wb)
 
-手机端 WorkBuddy 远程会话下发指令后，在本机读取 Cursor / Grok Build、ChatGPT 等桌面应用的最新输出并以文字回传，或把指令输入到应用输入框并执行；内置单窗口截图与画面稳定性轮询脚本，等待长任务输出稳定后再结构化回报。
+手机端 WorkBuddy 远程会话下发指令后，在本机读取或操作几乎任何带窗口的桌面应用——AI 客户端（Cursor / Grok Build、ChatGPT）、浏览器、终端、编辑器、Finder、邮件、IM——把最新输出以手机一屏读完的纯文字回传，或把指令原样输入并执行。按类型自动选择读取通道，纯本机读取约 0.45 秒，终端还能直接读滚动缓冲区全文。
 
-- **用法示例：** `看看 Grok Build 现在最新的输出，把最后一段发我。` 或 `把「重构这个函数并补单测」发给 Cursor 执行，跑完把结果给我。`
-- **适用环境：** WorkBuddy（需 `workbuddy-computer-use` 插件与辅助功能、屏幕录制授权）、macOS、Python 3 + Pillow。
-- **入口：** [原仓库与安装说明](https://github.com/caseclose/mac-remote-control-via-wb#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/SKILL.md) · [watch_window.py](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/scripts/watch_window.py)
+- **用法示例：** `看 grok`、`等 chatgpt`、`发 cursor：重构这个函数并补单测`、`终端：git status`、`列窗口`。
+- **适用环境：** WorkBuddy（需 `workbuddy-computer-use` 插件与辅助功能、屏幕录制授权）、macOS、系统 Python 3；无强制第三方依赖（像素差优先 Pillow，缺失回退 Quartz）。
+- **入口：** [原仓库与安装说明](https://github.com/caseclose/mac-remote-control-via-wb#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/SKILL.md) · [watch_window.py](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/scripts/watch_window.py) · [app_adapters.md](https://github.com/caseclose/mac-remote-control-via-wb/blob/main/skills/mac-remote-control-via-wb/references/app_adapters.md)
 
 ### 🖥️ [Computer Use Skill](https://github.com/caseclose/computer-use-skill)
 
