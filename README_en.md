@@ -31,6 +31,14 @@ Operate webpages in a dedicated Chromium session and inspect or control native m
 - **Environment:** Codex, WorkBuddy, and other agents with terminal access; Node.js 20+. Native app control requires macOS and Accessibility permission.
 - **Links:** [Source & installation](https://github.com/caseclose/computer-use-skill#readme) · [SKILL.md](https://github.com/caseclose/computer-use-skill/blob/main/skills/computer-use-skill/SKILL.md) · [Releases / WorkBuddy package](https://github.com/caseclose/computer-use-skill/releases)
 
+### 📱 [Mac Remote Control via OpenCode](https://github.com/caseclose/mac-remote-control-via-opencode)
+
+Remote-control macOS desktop applications from mobile or remote OpenCode sessions via `AXUIElement` Accessibility and Computer Use (`screencapture` + Apple Vision OCR + `CGEvent`). Reads live output and status from Cursor (Grok Build), ChatGPT, WorkBuddy, Chrome, WeChat, Feishu, and more, and pastes/submits prompts directly into target app composers.
+
+- **Try it** `Check the latest output in Grok Build.` or `Send this prompt to ChatGPT and run it: ...`
+- **Environment** OpenCode and other `SKILL.md`-compatible agents on macOS; uses built-in Python 3 + PyObjC with Accessibility permission (plus Screen Recording for screenshots/OCR).
+- **Links** [Source & installation](https://github.com/caseclose/mac-remote-control-via-opencode#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-opencode/blob/main/SKILL.md) · [mac_cu.py](https://github.com/caseclose/mac-remote-control-via-opencode/blob/main/scripts/mac_cu.py)
+
 ### 📊 [HTML Viewer](https://github.com/caseclose/html-viewer-skill)
 
 Turn local tables, JSON/JSONL, logs, images, and evaluation results into web pages or dashboards, served over a local HTTP server with optional LAN access.

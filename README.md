@@ -31,6 +31,14 @@
 - **适用环境：** Codex、WorkBuddy 等支持终端执行的 Agent；Node.js 20+。原生应用操作需要 macOS 与辅助功能授权。
 - **入口：** [原仓库与安装说明](https://github.com/caseclose/computer-use-skill#readme) · [SKILL.md](https://github.com/caseclose/computer-use-skill/blob/main/skills/computer-use-skill/SKILL.md) · [Releases / WorkBuddy 技能包](https://github.com/caseclose/computer-use-skill/releases)
 
+### 📱 [Mac Remote Control via OpenCode](https://github.com/caseclose/mac-remote-control-via-opencode)
+
+通过手机端等远程 OpenCode 通道控制本机 macOS 桌面应用，结合 `AXUIElement` 辅助功能与 Computer Use（`screencapture` + Apple Vision OCR + `CGEvent` 键鼠控制），支持读取 Cursor（Grok Build）、ChatGPT、WorkBuddy、Chrome、微信、飞书等软件的实时最新输出，并将远程指令输入到目标软件输入框并执行。
+
+- **用法示例**　`帮我看下 Grok Build 现在最新输出是什么。` 或 `在 ChatGPT 里输入并执行：检查一下下一步计划。`
+- **适用环境**　OpenCode 等支持 `SKILL.md` 的 Agent；macOS 系统自带 Python 3 与 PyObjC，需要辅助功能授权（截图与 OCR 需屏幕录制授权）。
+- **入口**　[原仓库与安装说明](https://github.com/caseclose/mac-remote-control-via-opencode#readme) · [SKILL.md](https://github.com/caseclose/mac-remote-control-via-opencode/blob/main/SKILL.md) · [mac_cu.py](https://github.com/caseclose/mac-remote-control-via-opencode/blob/main/scripts/mac_cu.py)
+
 ### 📊 [HTML Viewer](https://github.com/caseclose/html-viewer-skill)
 
 把本地表格、JSON/JSONL、日志、图片和评测结果生成为网页或看板，通过本机 HTTP 服务查看，支持局域网访问。
